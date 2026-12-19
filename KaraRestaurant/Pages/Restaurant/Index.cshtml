@@ -1,0 +1,126 @@
+﻿@page
+@{
+	ViewData["Title"] = "رستوران ها";
+	Layout = "_Layout";
+}
+
+@section Styles {
+	<link rel="stylesheet" href="~/css/Pages/Restaurant/Style.css" />
+}
+
+<section class="content">
+	<div class="container-fluid">
+		<div class="card">
+			<div class="card-header d-flex justify-content-between align-items-center">
+				<h3 class="card-title">لیست رستوران ها</h3>
+				<div class="ml-auto">
+					<button type="button" class="btn btn-primary ml-1" id="btnAdd">افزودن رستوران</button>
+					<button type="button" class="btn btn-warning ml-1" id="btnEdit">ویرایش</button>
+					<button type="button" class="btn btn-danger" id="btnDelete">حذف</button>
+				</div>
+			</div>
+
+			<div class="card-body">
+				<div class="mb-3">
+					<input type="text" id="txtSearch" class="form-control" placeholder="جستجو رستوران..." />
+				</div>
+				<div class="table-responsive">
+					<table id="tblRestaurant" class="table table-bordered table-hover">
+						<thead>
+							<tr>
+								<th>نام رستوران</th>
+								<th>آدرس</th>
+								<th>شماره تماس</th>
+								<th>نام سازمان</th>
+								<th>وضعیت رستوران</th>
+							</tr>
+						</thead>
+						<tbody></tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<input type="hidden" id="SelectedRestaurantId" />
+
+<div class="modal fade" id="modalRestaurant" tabindex="-1">
+	<div class="modal-dialog modal-md">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title">ثبت / ویرایش رستوران</h5>
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+			</div>
+
+			<div class="modal-body">
+				<form id="formRestaurant" novalidate>
+					<input type="hidden" id="RestaurantId" />
+
+					<div class="form-group">
+						<label for="RestaurantName">نام رستوران</label>
+						<input type="text" class="form-control" id="RestaurantName" name="RestaurantName" required />
+						<div class="invalid-feedback"></div>
+					</div>
+
+					<div class="form-group">
+						<label for="Address">آدرس</label>
+						<textarea class="form-control" id="Address" name="Address" rows="3"></textarea>
+					</div>
+
+					<div class="form-group">
+						<label for="PhoneNo">شماره تماس</label>
+						<input type="number" class="form-control" id="PhoneNo" name="PhoneNo" />
+						<div class="invalid-feedback"></div>
+					</div>
+
+					<div class="form-group">
+						<label for="OrganizationId">نام سازمان</label>
+						<select id="OrganizationId" name="OrganizationId" class="form-control" required>
+							<option value="">-- انتخاب کنید --</option>
+						</select>
+						<div class="invalid-feedback"></div>
+					</div>
+
+					<div class="form-group">
+						<label>وضعیت رستوران</label>
+						<div class="form-check">
+							<input class="form-check-input" type="radio" name="IsActive" id="isActiveTrue" value="1" checked required>
+							<label class="form-check-label" for="isActiveTrue">فعال</label>
+						</div>
+						<div class="form-check">
+							<input class="form-check-input" type="radio" name="IsActive" id="isActiveFalse" value="0">
+							<label class="form-check-label" for="isActiveFalse">غیرفعال</label>
+						</div>
+						<div class="invalid-feedback"></div>
+					</div>
+				</form>
+			</div>
+
+			<div class="modal-footer">
+				<button type="submit" form="formRestaurant" class="btn btn-success">ذخیره</button>
+				<button type="button" class="btn btn-secondary" data-dismiss="modal">بستن</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="modal fade" id="modalDelete" tabindex="-1">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header bg-danger text-white">
+				<h5 class="modal-title">حذف رستوران</h5>
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+			</div>
+			<div class="modal-body">آیا از حذف مطمئن هستید؟</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-danger" id="confirmDelete">حذف</button>
+				<button type="button" class="btn btn-secondary" data-dismiss="modal">بستن</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+@section Scripts {
+	<script src="~/js/pages/Restaurant/Restaurant.js"></script>
+}

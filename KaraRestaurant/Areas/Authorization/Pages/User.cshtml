@@ -1,0 +1,155 @@
+﻿@page
+@{
+	ViewData["Title"] = "لیست کاربران";
+	Layout = "_Layout";
+}
+
+@section Styles {
+	<link rel="stylesheet" href="~/css/Pages/User/Style.css" />
+}
+
+<section class="content">
+	<div class="container-fluid">
+		<div class="card">
+			<div class="card-header d-flex justify-content-between align-items-center">
+				<h3 class="card-title">لیست کاربران</h3>
+				<div class="ml-auto">
+					<button type="button" class="btn btn-primary ml-1" id="btnAdd">افزودن کاربر</button>
+					<button type="button" class="btn btn-warning ml-1" id="btnEdit">ویرایش</button>
+					<button type="button" class="btn btn-danger" id="btnDelete">حذف</button>
+				</div>
+			</div>
+
+			<div class="card-body">
+				<div class="mb-3">
+					<input type="text" id="txtSearch" class="form-control" placeholder="جستجو کاربر" />
+				</div>
+				<div class="table-responsive">
+					<table id="tblUser" class="table table-bordered table-hover">
+						<thead>
+							<tr>
+								<th>نام کاربری</th>
+								<th>نام پرسنل</th>
+								<th>وضعیت کاربر</th>
+								<th>نام نمایشی</th>
+							</tr>
+						</thead>
+						<tbody></tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<div class="modal fade" id="modalUser" tabindex="-1" role="dialog">
+	<div class="modal-dialog modal-md" role="document">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title">ثبت / ویرایش کاربر</h5>
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+			</div>
+			<div class="modal-body">
+				<form id="formUser" novalidate>
+					<input type="hidden" id="UserId" name="userId" />
+					<input type="hidden" id="PersonId" name="personId" />
+					<input type="hidden" id="CardNo" name="CardNo" />
+					<input type="hidden" id="PersonName" name="PersonName" />
+					<input type="hidden" id="PersonFamily" name="PersonFamily" />
+					<div class="form-group position-relative">
+						<label for="PersonSearch">پرسنل</label>
+						<div class="input-group">
+							<input type="text" id="PersonSearch" class="form-control" placeholder="جستجوی پرسنل..." autocomplete="off" required />
+							<div class="invalid-feedback"></div>
+							<button type="button" id="ShowAllPersons" class="btn btn-outline-secondary ml-1" title="مشاهده همه پرسنل">
+								<i class="fas fa-users"></i>
+							</button>
+						</div>
+						<div id="PersonSearchResults" class="list-group position-absolute w-100">
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label for="DisplayName">نام نمایشی</label>
+						<input type="text" class="form-control" id="DisplayName" name="DisplayName" required />
+						<div class="invalid-feedback"></div>
+					</div>
+					<div class="form-group">
+						<label>وضعیت کاربر</label>
+						<div class="form-check">
+							<input class="form-check-input" type="radio" name="IsActive" id="isActiveTrue" value="1" checked>
+							<label class="form-check-label" for="isActiveTrue">فعال</label>
+						</div>
+						<div class="form-check">
+							<input class="form-check-input" type="radio" name="IsActive" id="isActiveFalse" value="0">
+							<label class="form-check-label" for="isActiveFalse">غیرفعال</label>
+						</div>
+					</div>
+					<div class="form-group">
+						<label for="UserName">نام کاربری</label>
+						<input class="form-control" id="UserName" name="UserName" required />
+						<div class="invalid-feedback"></div>
+					</div>
+					<div class="form-group">
+						<label for="Password">پسورد</label>
+						<input class="form-control" id="Password" name="Password" />
+						<div class="invalid-feedback"></div>
+					</div>
+				</form>
+			</div>
+			<div class="modal-footer">
+				<button type="submit" form="formUser" class="btn btn-success">ذخیره</button>
+				<button type="button" class="btn btn-secondary" data-dismiss="modal">بستن</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="modal fade" id="AllPersonsModal" tabindex="-1" role="dialog">
+	<div class="modal-dialog modal-lg" role="document">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title">لیست همه پرسنل</h5>
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+			</div>
+			<div class="modal-body">
+				<table id="AllPersonsTable" class="table table-hover">
+					<thead>
+						<tr>
+							<th>#</th>
+							<th>نام</th>
+							<th>نام خانوادگی</th>
+							<th>شماره کارت</th>
+							<th>کد ملی</th>
+						</tr>
+					</thead>
+					<tbody></tbody>
+				</table>
+			</div>
+			<div class="modal-footer">
+				<button id="btnSelectPerson" type="button" class="btn btn-primary">انتخاب پرسنل</button>
+				<button type="button" class="btn btn-secondary" data-dismiss="modal">بستن</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="modal fade" id="modalDelete" tabindex="-1" role="dialog">
+	<div class="modal-dialog" role="document">
+		<div class="modal-content">
+			<div class="modal-header bg-danger text-white">
+				<h5 class="modal-title">حذف کاربر</h5>
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+			</div>
+			<div class="modal-body">آیا از حذف مطمئن هستید؟</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-danger" id="confirmDelete">حذف</button>
+				<button type="button" class="btn btn-secondary" data-dismiss="modal">بستن</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+@section Scripts {
+	<script src="~/js/pages/User/User.js"></script>
+}

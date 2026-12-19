@@ -1,0 +1,128 @@
+﻿@page
+@{
+	ViewData["Title"] = "کالاها";
+	Layout = "_Layout";
+}
+
+@section Styles {
+	<link rel="stylesheet" href="~/css/Pages/Item/Style.css" />
+}
+
+<section class="content">
+	<div class="container-fluid">
+		<div class="card">
+			<div class="card-header d-flex justify-content-between align-items-center">
+				<h3 class="card-title">لیست کالاها</h3>
+				<div class="ml-auto">
+					<button type="button" class="btn btn-primary ml-1" id="btnAdd">افزودن کالا</button>
+					<button type="button" class="btn btn-warning ml-1" id="btnEdit">ویرایش</button>
+					<button type="button" class="btn btn-danger" id="btnDelete">حذف</button>
+				</div>
+			</div>
+
+			<div class="card-body">
+				<div class="mb-3">
+					<input type="text" id="txtSearch" class="form-control" placeholder="جستجو کالا..." />
+				</div>
+				<div class="table-responsive">
+					<table id="tblItem" class="table table-bordered table-hover">
+						<thead>
+							<tr>
+								<th>نام کالا</th>
+								<th>موجودی کالا</th>
+								<th>واحد اندازه گیری کالا</th>
+								<th>مقدار کالری کالا</th>
+								<th>توضیحات</th>
+								<th>وضعیت کالا</th>
+							</tr>
+						</thead>
+						<tbody></tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<input type="hidden" id="SelectedItemId" />
+
+<div class="modal fade" id="modalItem" tabindex="-1">
+	<div class="modal-dialog modal-md">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title">ثبت / ویرایش کالا</h5>
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+			</div>
+
+			<div class="modal-body">
+				<form id="formItem" novalidate>
+					<input type="hidden" id="ItemId" />
+
+					<div class="form-group">
+						<label for="ItemName">نام کالا</label>
+						<input type="text" class="form-control" id="ItemName" name="ItemName" required />
+						<div class="invalid-feedback"></div>
+					</div>
+
+					<div class="form-group">
+						<label for="Amount">موجودی کالا</label>
+						<input type="number" step="0.001" class="form-control" id="Amount" name="Amount" placeholder="تا 3 رقم اعشار مجاز است" />
+					</div>
+
+					<div class="form-group">
+						<label for="Unit">واحد اندازه گیری کالا</label>
+						<input type="text" class="form-control" id="Unit" name="Unit" required />
+						<div class="invalid-feedback"></div>
+					</div>
+
+					<div class="form-group">
+						<label for="Calories">مقدار کالری کالا</label>
+						<input type="number" step="0.1" class="form-control" id="Calories" name="Calories" placeholder="تا 1 رقم اعشار مجاز است" />
+					</div>
+
+					<div class="form-group">
+						<label for="Description">توضیحات</label>
+						<textarea type="text" class="form-control" id="Description" name="Description"></textarea>
+					</div>
+
+					<div class="form-group">
+						<label>وضعیت کالا</label>
+						<div class="form-check">
+							<input class="form-check-input" type="radio" name="IsActive" id="isActiveTrue" value="true" checked required>
+							<label class="form-check-label" for="isActiveTrue">فعال</label>
+						</div>
+						<div class="form-check">
+							<input class="form-check-input" type="radio" name="IsActive" id="isActiveFalse" value="false">
+							<label class="form-check-label" for="isActiveFalse">غیرفعال</label>
+						</div>
+					</div>
+				</form>
+			</div>
+
+			<div class="modal-footer">
+				<button type="submit" form="formItem" class="btn btn-success">ذخیره</button>
+				<button type="button" class="btn btn-secondary" data-dismiss="modal">بستن</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="modal fade" id="modalDelete" tabindex="-1">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header bg-danger text-white">
+				<h5 class="modal-title">حذف کالا</h5>
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+			</div>
+			<div class="modal-body">آیا از حذف مطمئن هستید؟</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-danger" id="confirmDelete">حذف</button>
+				<button type="button" class="btn btn-secondary" data-dismiss="modal">بستن</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+@section Scripts {
+	<script src="~/js/pages/Item/Item.js"></script>
+}

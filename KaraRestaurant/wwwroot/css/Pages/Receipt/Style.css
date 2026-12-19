@@ -1,0 +1,43 @@
+﻿#ReceiptNo::-webkit-outer-spin-button,
+#ReceiptNo::-webkit-inner-spin-button {
+	-webkit-appearance: none;
+	margin: 0;
+}
+
+#ReceiptNo {
+	-moz-appearance: textfield;
+}
+
+.form-group {
+	margin-bottom: 0px !important;
+}
+
+label {
+	margin-bottom: 0px !important;
+}
+
+.selected-row {
+	background-color: #ffe6a1 !important;
+}
+
+	.selected-row td {
+		color: #333 !important;
+	}
+
+#tblReceipt tbody tr {
+	cursor: pointer;
+}
+
+.receipt-header {
+	background-color: #f8f9fa;
+	padding: 15px;
+	border-radius: 5px;
+}
+
+.receipt-details {
+	margin-top: 20px;
+}
+
+.table td, .table th {
+	vertical-align: middle;
+}

@@ -1,0 +1,159 @@
+﻿@page
+@{
+	ViewData["Title"] = "مدیریت رسیدها";
+	Layout = "_Layout";
+}
+@section Styles {
+	<link rel="stylesheet" href="~/css/Pages/Receipt/Style.css" />
+	<style>
+		/* بهتر شدن نمایش دراپ‌داون */
+		.dropdown-menu.autocomplete-fix {
+			z-index: 1055; /* بالاتر از مودال */
+			max-height: 200px;
+			overflow-y: auto;
+		}
+
+		.position-relative {
+			position: relative;
+		}
+	</style>
+}
+<section class="content">
+	<div class="container-fluid">
+		<div class="card">
+			<div class="card-header d-flex justify-content-between align-items-center">
+				<h3 class="card-title">لیست رسیدها</h3>
+				<div class="ml-auto">
+					<button type="button" class="btn btn-primary ml-1" id="btnAdd">افزودن رسید</button>
+					<button type="button" class="btn btn-warning ml-1" id="btnEdit">ویرایش</button>
+					<button type="button" class="btn btn-danger" id="btnDelete">حذف</button>
+				</div>
+			</div>
+			<div class="card-body">
+				<div class="mb-3">
+					<input type="text" id="txtSearch" class="form-control" placeholder="جستجو رسید" />
+				</div>
+				<div class="table-responsive">
+					<table id="tblReceipt" class="table table-bordered table-hover">
+						<thead>
+							<tr>
+								<th>شماره رسید</th>
+								<th>نام انبار</th>
+								<th>نام تامین‌کننده</th>
+								<th>نوع سند</th>
+								<th>تاریخ رسید</th>
+								<th>توضیحات</th>
+							</tr>
+						</thead>
+						<tbody></tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+<!-- Modal Receipt -->
+<div class="modal fade" id="modalReceipt" tabindex="-1">
+	<div class="modal-dialog modal-xl">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title">اطلاعات رسید</h5>
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+			</div>
+			<div class="modal-body">
+				<form id="formReceipt" novalidate>
+					<input type="hidden" id="ReceiptId" />
+					<input type="hidden" id="SelectedReceiptId" /> <!-- اضافه شد -->
+					<div class="receipt-header">
+						<div class="form-row">
+							<div class="form-group col-md-3">
+								<label>شماره رسید</label>
+								<input type="number" class="form-control" id="ReceiptNo" name="ReceiptNo" required />
+								<div class="invalid-feedback"></div>
+							</div>
+							<div class="form-group col-md-3">
+								<label>انبار</label>
+								<div class="position-relative w-100">
+									<input type="text" class="form-control" id="InventoryName" name="InventoryName" autocomplete="off" required />
+									<ul class="dropdown-menu w-100 position-absolute autocomplete-fix"></ul>
+								</div>
+								<div class="invalid-feedback"></div>
+							</div>
+							<div class="form-group col-md-3">
+								<label>تامین‌کننده</label>
+								<div class="position-relative w-100">
+									<input type="text" class="form-control" id="SupplierName" name="SupplierName" autocomplete="off" required />
+									<ul class="dropdown-menu w-100 position-absolute autocomplete-fix"></ul>
+								</div>
+								<div class="invalid-feedback"></div>
+							</div>
+							<div class="form-group col-md-3">
+								<label>نوع سند</label>
+								<div class="position-relative w-100">
+									<input type="text" class="form-control" id="DocumentTypeName" name="DocumentTypeName" autocomplete="off" required />
+									<ul class="dropdown-menu w-100 position-absolute autocomplete-fix"></ul>
+								</div>
+								<div class="invalid-feedback"></div>
+							</div>
+						</div>
+						<div class="form-row">
+							<div class="form-group col-md-3">
+								<label>تاریخ رسید</label>
+								<div class="input-group">
+									<div class="input-group-append">
+										<span class="input-group-text"><i class="fa fa-calendar"></i></span>
+									</div>
+									<input type="text" class="form-control" id="ReceiptDate" name="ReceiptDate" required />
+									<div class="invalid-feedback"></div>
+								</div>
+							</div>
+							<div class="form-group col-md-6">
+								<label>توضیحات</label>
+								<input type="text" class="form-control" id="Description" name="Description" />
+							</div>
+						</div>
+					</div>
+					<hr />
+					<div class="receipt-details">
+						<h5>جزئیات رسید</h5>
+						<button type="button" class="btn btn-secondary mb-2" id="btnAddDetail">افزودن جزئیات</button>
+						<div class="table-responsive">
+							<table id="tblReceiptDetails" class="table table-bordered table-hover">
+								<thead>
+									<tr>
+										<th>نام کالا</th>
+										<th>مقدار کالا</th>
+										<th>واحد اندازه گیری</th>
+										<th>توضیحات</th>
+										<th>عملیات</th>
+									</tr>
+								</thead>
+								<tbody></tbody>
+							</table>
+						</div>
+					</div>
+				</form>
+			</div>
+			<div class="modal-footer">
+				<button type="submit" form="formReceipt" class="btn btn-success">ذخیره</button>
+				<button type="button" class="btn btn-secondary" data-dismiss="modal">بستن</button>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- Modal Delete -->
+<div class="modal fade" id="modalDelete" tabindex="-1">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header"><h5 class="modal-title">حذف رسید</h5></div>
+			<div class="modal-body">آیا از حذف رسید انتخاب شده مطمئن هستید؟</div>
+			<div class="modal-footer">
+				<button type="button" id="confirmDelete" class="btn btn-danger">حذف</button>
+				<button type="button" class="btn btn-secondary" data-dismiss="modal">لغو</button>
+			</div>
+		</div>
+	</div>
+</div>
+@section Scripts {
+	<script src="~/js/pages/Receipt/Receipt.js"></script>
+}

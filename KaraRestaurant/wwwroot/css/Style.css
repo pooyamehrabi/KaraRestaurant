@@ -1,0 +1,56 @@
+﻿body {
+	font-size: 0.8125rem;
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+	-webkit-appearance: none;
+	margin: 0;
+}
+
+input[type=number] {
+	-moz-appearance: textfield;
+}
+
+.btn {
+	font-size: 0.8125rem !important;
+}
+
+.form-group {
+	font-size: 0.8125rem !important;
+}
+
+input {
+	font-size: 0.8125rem !important;
+	background-color: #eeeeee !important;
+	border: 1px solid #E5E5E5 !important;
+	border-radius: 4px !important;
+}
+
+select {
+	font-size: 0.8125rem !important;
+	background-color: #eeeeee !important;
+	border: 1px solid #E5E5E5 !important;
+	border-radius: 4px !important;
+}
+
+.user-menu-top{
+	align-items: center;
+	justify-content: center;
+}
+
+	.user-menu-top .img-user-menu-top {
+		width : 2rem;
+		height: auto;
+	}
+
+.info{
+
+}
+
+	.info .user-display-name {
+		text-decoration none;
+		color: #212529;
+		text-align: center;
+	}
+

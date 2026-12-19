@@ -1,0 +1,7 @@
+﻿.selected-row {
+	background-color: #ffe6a1 !important;
+}
+
+	.selected-row td {
+		color: #333 !important;
+	}

@@ -1,0 +1,25 @@
+﻿.form-group {
+	margin-bottom: 0px !important;
+}
+
+label {
+	margin-bottom: 0px !important;
+}
+
+.selected-row {
+	background-color: #ffe6a1 !important;
+}
+
+	.selected-row td {
+		color: #333 !important;
+	}
+
+#inventoryTree {
+	cursor: pointer;
+}
+
+#ParentIdTree {
+	border: 1px solid #ccc;
+	padding: 5px;
+	min-height: 130px;
+}

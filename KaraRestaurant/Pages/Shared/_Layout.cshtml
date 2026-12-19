@@ -1,0 +1,30 @@
+﻿<!DOCTYPE html>
+<html lang="fa">
+<head>
+	@await Html.PartialAsync("_Head")
+	@RenderSection("Styles", required: false)
+</head>
+<body class="hold-transition sidebar-mini">
+	<div class="wrapper">
+
+		@await Html.PartialAsync("_PageHeader")
+
+		<!-- Main Sidebar Container -->
+		<aside class="main-sidebar sidebar-dark-primary elevation-4">
+			@await Html.PartialAsync("_RightPanel")
+		</aside>
+
+		<!-- Content Wrapper -->
+		<div class="content-wrapper">
+			<section class="content">
+				@RenderBody()
+			</section>
+		</div>
+
+		@await Html.PartialAsync("_PageFooter")
+		@await Html.PartialAsync("_Footer")
+	</div>
+
+	@RenderSection("Scripts", required: false)
+</body>
+</html>

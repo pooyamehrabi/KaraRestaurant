@@ -1,0 +1,129 @@
+﻿@page
+@{
+	ViewData["Title"] = "لیست منوها";
+	Layout = "_Layout";
+}
+
+@section Styles {
+	<link rel="stylesheet" href="~/css/Pages/Function/Style.css" />
+	<link rel="stylesheet" href="~/plugins/jstree/css/style.min.css" />
+}
+
+<section class="content">
+	<div class="container-fluid">
+		<div class="card">
+			<div class="card-header d-flex justify-content-between align-items-center">
+				<h3 class="card-title">لیست منوها</h3>
+				<div class="ml-auto">
+					<button type="button" class="btn btn-primary ml-1" id="btnAdd">افزودن منو</button>
+					<button type="button" class="btn btn-warning ml-1" id="btnEdit">ویرایش</button>
+					<button type="button" class="btn btn-danger" id="btnDelete">حذف</button>
+				</div>
+			</div>
+
+			<div class="card-body">
+				<div class="mb-3">
+					<input type="text" id="txtSearch" class="form-control" placeholder="جستجو منو..." />
+				</div>
+
+				<div id="functionTree" class="border p-2" style="min-height:400px;">
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<div class="modal fade" id="modalFunction" tabindex="-1" role="dialog">
+	<div class="modal-dialog modal-md" role="document">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title">ثبت / ویرایش منو</h5>
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+			</div>
+			<div class="modal-body">
+				<form id="formFunction" novalidate>
+					<input type="hidden" id="FunctionId" />
+
+					<div class="form-group">
+						<label for="ParentIdTree">منوی والد</label>
+						<div id="ParentIdTree"></div>
+						<input type="hidden" id="ParentId" name="ParentId" value="">
+					</div>
+
+					<div class="form-group">
+						<label for="FunctionTitle">عنوان منو</label>
+						<input type="text" id="FunctionTitle" name="FunctionTitle" class="form-control" required />
+						<div class="invalid-feedback"></div>
+					</div>
+
+					<div class="form-group">
+						<label for="Href">لینک</label>
+						<input type="text" id="Href" name="Href" class="form-control" />
+					</div>
+
+					<div class="form-group">
+						<label for="Icon">آیکون</label>
+						<input type="text" id="Icon" name="Icon" class="form-control" placeholder="مثال: fas fa-home" />
+					</div>
+
+					<div class="form-group">
+						<label for="Order">ترتیب نمایش</label>
+						<input type="number" id="Order" name="Order" class="form-control" value="0" />
+					</div>
+
+					<div class="form-group">
+						<label for="Level">سطح</label>
+						<input type="number" id="Level" name="Level" class="form-control" placeholder="مثال: 1" />
+						<div class="invalid-feedback"></div>
+					</div>
+
+					<div class="form-group">
+						<label>وضعیت فعال</label>
+						<div class="form-check">
+							<input class="form-check-input" type="radio" name="IsActive" id="isActiveTrue" value="true" checked required>
+							<label class="form-check-label" for="isActiveTrue">فعال</label>
+						</div>
+						<div class="form-check">
+							<input class="form-check-input" type="radio" name="IsActive" id="isActiveFalse" value="false">
+							<label class="form-check-label" for="isActiveFalse">غیرفعال</label>
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label>نوع</label>
+						<div class="form-check">
+							<input class="form-check-input" type="checkbox" id="IsMenu" name="IsMenu" checked>
+							<label class="form-check-label" for="IsMenu">نمایش در منوی نرم‌افزار</label>
+						</div>
+					</div>
+
+				</form>
+			</div>
+			<div class="modal-footer">
+				<button type="submit" form="formFunction" class="btn btn-success">ذخیره</button>
+				<button type="button" class="btn btn-secondary" data-dismiss="modal">بستن</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="modal fade" id="modalDelete" tabindex="-1" role="dialog">
+	<div class="modal-dialog" role="document">
+		<div class="modal-content">
+			<div class="modal-header bg-danger text-white">
+				<h5 class="modal-title">حذف منو</h5>
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+			</div>
+			<div class="modal-body">آیا از حذف این منو مطمئن هستید؟</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-danger" id="confirmDelete">حذف</button>
+				<button type="button" class="btn btn-secondary" data-dismiss="modal">بستن</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+@section Scripts {
+	<script src="/plugins/jstree/js/jstree.min.js"></script>
+	<script src="~/js/pages/Function/Function.js"></script>
+}

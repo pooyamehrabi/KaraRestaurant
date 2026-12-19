@@ -1,0 +1,76 @@
+﻿@page
+@model KaraRestaurant.Areas.Identity.Pages.LoginModel
+@{
+	Layout = null;
+}
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>ورود به سامانه</title>
+	<link rel="stylesheet" href="~/plugins/fontawesome-free/css/all.min.css" />
+	<link rel="stylesheet" href="~/plugins/bootstrap/css/bootstrap.min.css" />
+	<link rel="stylesheet" href="~/css/rtl.css" />
+	<link rel="stylesheet" href="~/css/FontFa.css" />
+	<link rel="stylesheet" href="~/css/toastr.min.css" />
+	<link rel="stylesheet" href="~/css/Pages/Login/Style.css" />
+</head>
+<body>
+	<div class="login-container">
+		<div class="info-section">
+			<img src="~/img/LOGO White PNG Bold Center.png" alt="لوگو" />
+			<h1>سامانه جامع مدیریت رستوران</h1>
+			<p>توضیح راجب نرم افزار</p>
+		</div>
+
+		<div class="form-section">
+			<form id="loginForm" class="login-form" novalidate>
+				<h2>ورود به حساب کاربری</h2>
+
+				<div class="form-group">
+					<input type="text" id="username" class="form-control" placeholder="نام کاربری" required />
+					<div class="invalid-feedback">لطفاً نام کاربری را وارد نمایید</div>
+				</div>
+
+				<div class="form-group">
+					<div class="input-group password-container">
+						<input type="password"id="password" class="form-control" placeholder="رمز عبور" required />
+							<span class="toggle-password" id="togglePassword" title="نمایش/مخفی کردن رمز">
+								<i class="fas fa-eye toggle-password"></i>
+							</span>
+					</div>
+					<div class="invalid-feedback">لطفاً رمز عبور را وارد نمایید</div>
+				</div>
+
+				<div class="form-group captcha-container d-flex align-items-center mb-3">
+					<img id="captchaImage" alt="کد امنیتی"/>
+					<button type="button" class="captcha-refresh-btn" id="refreshCaptcha" title="تازه‌سازی">
+						<i class="fas fa-sync"></i>
+					</button>
+				</div>
+				<div class="form-group">
+					<input type="text" id="captchaInput" class="form-control" placeholder="کد امنیتی" required />
+					<div class="invalid-feedback">لطفاً کد امنیتی را وارد نمایید</div>
+				</div>
+
+				<div class="form-group form-check remember-me">
+					<input asp-for="Input.RememberMe" type="checkbox" id="rememberMe" class="form-check-input" />
+					<label asp-for="Input.RememberMe" class="form-check-label">
+						مرا به خاطر بسپار
+					</label>
+				</div>
+
+				<button type="submit" class="btn btn-primary btn-login w-100">
+					ورود
+				</button>
+			</form>
+		</div>
+	</div>
+
+	<script src="~/plugins/jquery/jquery.min.js"></script>
+	<script src="~/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+	<script src="~/js/toastr.min.js"></script>
+	<script src="~/js/pages/Login/Login.js"></script>
+</body>
+</html>

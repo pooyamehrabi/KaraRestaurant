@@ -1,0 +1,117 @@
+﻿@page
+@{
+	ViewData["Title"] = "تامین کنندگان";
+	Layout = "_Layout";
+}
+
+@section Styles {
+	<link rel="stylesheet" href="~/css/Pages/Supplier/Style.css" />
+}
+
+<section class="content">
+	<div class="container-fluid">
+		<div class="card">
+			<div class="card-header d-flex justify-content-between align-items-center">
+				<h3 class="card-title">لیست تامین کنندگان</h3>
+				<div class="ml-auto">
+					<button type="button" class="btn btn-primary ml-1" id="btnAdd">افزودن تامین کننده</button>
+					<button type="button" class="btn btn-warning ml-1" id="btnEdit">ویرایش</button>
+					<button type="button" class="btn btn-danger" id="btnDelete">حذف</button>
+				</div>
+			</div>
+
+			<div class="card-body">
+				<div class="mb-3">
+					<input type="text" id="txtSearch" class="form-control" placeholder="جستجو تامین کننده..." />
+				</div>
+				<div class="table-responsive">
+					<table id="tblSupplier" class="table table-bordered table-hover">
+						<thead>
+							<tr>
+								<th>نام تامین کننده</th>
+								<th>شخص مسئول</th>
+								<th>شماره تماس</th>
+								<th>پست الکترونیک</th>
+								<th>آدرس</th>
+							</tr>
+						</thead>
+						<tbody></tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<input type="hidden" id="SelectedSupplierId" />
+
+<div class="modal fade" id="modalSupplier" tabindex="-1">
+	<div class="modal-dialog modal-md">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title">ثبت / ویرایش تامین کننده</h5>
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+			</div>
+
+			<div class="modal-body">
+				<form id="formSupplier" novalidate>
+					<input type="hidden" id="SupplierId" />
+
+					<div class="form-group">
+						<label for="SupplierName">نام تامین کننده</label>
+						<input type="text" class="form-control" id="SupplierName" name="SupplierName" required />
+						<div class="invalid-feedback"></div>
+					</div>
+
+					<div class="form-group">
+						<label for="ContactPerson">شخص مسئول</label>
+						<input type="text" class="form-control" id="ContactPerson" name="ContactPerson" />
+					</div>
+
+					<div class="form-group">
+						<label for="PhoneNo">شماره تماس</label>
+						<input type="number" class="form-control" id="PhoneNo" name="PhoneNo" />
+						<div class="invalid-feedback"></div>
+					</div>
+
+					<div class="form-group">
+						<label for="Email">پست الکترونیک</label>
+						<input type="text" class="form-control" id="Email" name="Email" />
+						<div class="invalid-feedback"></div>
+					</div>
+
+					<div class="form-group">
+						<label for="Address">آدرس</label>
+						<textarea type="text" class="form-control" id="Address" name="Address"></textarea>
+					</div>
+
+				</form>
+			</div>
+
+			<div class="modal-footer">
+				<button type="submit" form="formSupplier" class="btn btn-success">ذخیره</button>
+				<button type="button" class="btn btn-secondary" data-dismiss="modal">بستن</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="modal fade" id="modalDelete" tabindex="-1">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header bg-danger text-white">
+				<h5 class="modal-title">حذف تامین کننده</h5>
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+			</div>
+			<div class="modal-body">آیا از حذف مطمئن هستید؟</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-danger" id="confirmDelete">حذف</button>
+				<button type="button" class="btn btn-secondary" data-dismiss="modal">بستن</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+@section Scripts {
+	<script src="~/js/pages/Supplier/Supplier.js"></script>
+}

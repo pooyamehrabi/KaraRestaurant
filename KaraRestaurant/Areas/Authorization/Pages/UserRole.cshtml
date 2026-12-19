@@ -1,0 +1,79 @@
+﻿@page
+@{
+	ViewData["Title"] = "مدیریت نقش کاربران";
+	Layout = "_Layout";
+}
+
+@section Styles {
+	<link rel="stylesheet" href="~/plugins/jstree/css/style.min.css" />
+	<link rel="stylesheet" href="~/css/Pages/UserRole/Style.css" />
+}
+
+<section class="content">
+	<div class="container-fluid">
+
+		<div class="card">
+			<div class="card-header">
+				<h3 class="card-title">انتخاب کاربر</h3>
+			</div>
+			<div class="card-body">
+				<div class="form-group position-relative">
+					<label for="UserSearch">کاربر</label>
+					<div class="input-group">
+						<input type="hidden" id="SelectedUserId" />
+						<input type="text" id="UserSearch" class="form-control" placeholder="جستجوی کاربر..." autocomplete="off" required />
+						<div class="invalid-feedback">فیلد اجباری</div>
+						<button type="button" id="ShowAllUsers" class="btn btn-outline-secondary ml-1" title="مشاهده همه کاربران">
+							<i class="fas fa-users"></i>
+						</button>
+					</div>
+					<div id="UserSearchResults" class="list-group position-absolute w-100" style="z-index:1000; display:none;"></div>
+				</div>
+			</div>
+		</div>
+
+		<div class="card mt-3">
+			<div class="card-header">
+				<h3 class="card-title">نقش‌ها</h3>
+			</div>
+			<div class="card-body">
+				<div id="RoleTree" class="tree-container mb-3"></div>
+				<button type="button" id="btnSaveRoles" class="btn btn-success">ذخیره نقش‌ها</button>
+			</div>
+		</div>
+
+	</div>
+</section>
+
+<!-- Modal: All Users -->
+<div class="modal fade" id="AllUsersModal" tabindex="-1" role="dialog">
+	<div class="modal-dialog modal-lg" role="document">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title">لیست همه کاربران</h5>
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+			</div>
+			<div class="modal-body">
+				<table id="AllUsersTable" class="table table-hover">
+					<thead>
+						<tr>
+							<th>#</th>
+							<th>نام کاربری</th>
+							<th>نام نمایشی</th>
+						</tr>
+					</thead>
+					<tbody></tbody>
+				</table>
+			</div>
+			<div class="modal-footer">
+				<button id="btnSelectUser" type="button" class="btn btn-primary">انتخاب کاربر</button>
+				<button type="button" class="btn btn-secondary" data-dismiss="modal">بستن</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+@section Scripts {
+	<script src="~/plugins/jstree/js/jstree.min.js"></script>
+	<script src="~/js/pages/UserRole/UserRole.js"></script>
+}

@@ -1,0 +1,19 @@
+﻿.form-group {
+	margin-bottom: 0px !important;
+}
+
+label {
+	margin-bottom: 0px !important;
+}
+
+.selected-row {
+	background-color: #ffe6a1 !important;
+}
+
+	.selected-row td {
+		color: #333 !important;
+	}
+
+#tblRole tbody tr {
+	cursor: pointer;
+}

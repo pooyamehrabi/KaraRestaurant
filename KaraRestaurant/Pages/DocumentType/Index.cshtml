@@ -1,0 +1,91 @@
+﻿@page
+@{
+	ViewData["Title"] = "سندها";
+	Layout = "_Layout";
+}
+
+@section Styles {
+	<link rel="stylesheet" href="~/css/Pages/DocumentType/Style.css" />
+}
+
+<section class="content">
+	<div class="container-fluid">
+		<div class="card">
+			<div class="card-header d-flex justify-content-between align-items-center">
+				<h3 class="card-title">لیست سندها</h3>
+				<div class="ml-auto">
+					<button type="button" class="btn btn-primary ml-1" id="btnAdd">افزودن سند</button>
+					<button type="button" class="btn btn-warning ml-1" id="btnEdit">ویرایش</button>
+					<button type="button" class="btn btn-danger" id="btnDelete">حذف</button>
+				</div>
+			</div>
+
+			<div class="card-body">
+				<div class="mb-3">
+					<input type="text" id="txtSearch" class="form-control" placeholder="جستجو سند..." />
+				</div>
+				<div class="table-responsive">
+					<table id="tblDocumentType" class="table table-bordered table-hover">
+						<thead>
+							<tr>
+								<th>نام سند</th>
+							</tr>
+						</thead>
+						<tbody></tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<input type="hidden" id="SelectedDocumentTypeId" />
+
+<div class="modal fade" id="modalDocumentType" tabindex="-1">
+	<div class="modal-dialog modal-md">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title">ثبت / ویرایش سند</h5>
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+			</div>
+
+			<div class="modal-body">
+				<form id="formDocumentType" novalidate>
+					<input type="hidden" id="DocumentTypeId" />
+
+					<div class="form-group">
+						<label for="DocumentTypeName">نام سند</label>
+						<input type="text" class="form-control" id="DocumentTypeName" name="DocumentTypeName" required />
+						<div class="invalid-feedback"></div>
+					</div>
+
+				</form>
+			</div>
+
+			<div class="modal-footer">
+				<button type="submit" form="formDocumentType" class="btn btn-success">ذخیره</button>
+				<button type="button" class="btn btn-secondary" data-dismiss="modal">بستن</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="modal fade" id="modalDelete" tabindex="-1">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header bg-danger text-white">
+				<h5 class="modal-title">حذف سند</h5>
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+			</div>
+			<div class="modal-body">آیا از حذف مطمئن هستید؟</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-danger" id="confirmDelete">حذف</button>
+				<button type="button" class="btn btn-secondary" data-dismiss="modal">بستن</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+@section Scripts {
+	<script src="~/js/pages/DocumentType/DocumentType.js"></script>
+}

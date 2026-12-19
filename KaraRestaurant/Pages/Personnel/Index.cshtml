@@ -1,0 +1,270 @@
+﻿@page
+@{
+	ViewData["Title"] = "مشخصات پرسنل";
+	Layout = "_Layout";
+}
+
+<section class="content">
+	<div class="container-fluid">
+		<div class="card">
+			<div class="card-header d-flex justify-content-between align-items-center">
+				<h3 class="card-title">لیست پرسنل</h3>
+				<div class="ml-auto">
+					<button type="button" class="btn btn-primary ml-1" id="btnAdd">افزودن پرسنل</button>
+					<button type="button" class="btn btn-warning ml-1" id="btnEdit">ویرایش</button>
+					<button type="button" class="btn btn-danger" id="btnDelete">حذف</button>
+				</div>
+			</div>
+
+			<div class="card-body">
+				<div class="mb-3">
+					<input type="text" id="txtSearch" class="form-control"
+						   placeholder="جستجو پرسنل" />
+				</div>
+
+				<div class="table-responsive">
+					<table id="tblPeople" class="table table-bordered table-hover">
+						<thead>
+							<tr>
+								<th>نام</th>
+								<th>نام خانوادگی</th>
+								<th>نام پدر</th>
+								<th>کد ملی</th>
+								<th>تاریخ تولد</th>
+								<th>جنسیت</th>
+								<th>محل تولد</th>
+								<th>شماره تلفن</th>
+								<th>پست الکترونیک</th>
+								<th>شماره کارت</th>
+								<th>کد پرسنلی</th>
+								<th>وضعیت پرسنل</th>
+								<th>سازمان</th>
+								<th>تاریخ استخدام</th>
+								<th>تاریخ پایان همکاری</th>
+								<th>نوع پرسنل</th>
+								<th>نیاز به رزرو</th>
+								<th>تعداد غذای مجاز</th>
+								<th>مانده حساب</th>
+							</tr>
+						</thead>
+						<tbody>
+						</tbody>
+					</table>
+				</div>
+		</div>
+	</div>
+</section>
+
+<!-- Modal -->
+<div class="modal fade" id="modalPerson" tabindex="-1">
+	<div class="modal-dialog modal-lg modal-custom">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title">مشخصات پرسنل</h5>
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+			</div>
+
+			<div class="modal-body p-0">
+				<div class="row no-gutters">
+					<div class="col-md-3 border-left bg-light">
+						<div class="nav flex-column nav-pills p-3" id="personTabs" role="tablist">
+							<a class="nav-link active" data-toggle="pill" href="#tab-basic">مشخصات فردی</a>
+							<a class="nav-link" data-toggle="pill" href="#tab-extra">اطلاعات تکمیلی پرسنل</a>
+							<a class="nav-link" data-toggle="pill" href="#tab-attendance">مشخصات حضور و غیاب</a>
+							<a class="nav-link" data-toggle="pill" href="#tab-employment">اطلاعات استخدامی</a>
+							<a class="nav-link" data-toggle="pill" href="#tab-restaurant">رستوران</a>
+						</div>
+					</div>
+
+					<div class="col-md-9 p-4">
+						<form id="formPerson" novalidate>
+							<div class="tab-content" id="personTabsContent">
+								<div class="tab-pane fade show active" id="tab-basic">
+									<input type="hidden" id="PersonId" />
+									<div class="form-group">
+										<label>نام</label>
+										<input class="form-control" id="PersonName" name="PersonName" required />
+										<div class="invalid-feedback"></div>
+									</div>
+									<div class="form-group">
+										<label>نام خانوادگی</label>
+										<input class="form-control" id="PersonFamily" name="PersonFamily" required />
+										<div class="invalid-feedback"></div>
+									</div>
+									<div class="form-group">
+										<label>نام پدر</label>
+										<input class="form-control" id="FatherName" name="FatherName" />
+									</div>
+									<div class="form-group">
+										<label>کد ملی</label>
+										<input class="form-control" id="NationalCode" name="NationalCode" required />
+										<div class="invalid-feedback"></div>
+									</div>
+									<div class="form-group">
+										<label>تاریخ تولد</label>
+										<div class="input-group">
+											<div class="input-group-append">
+												<span class="input-group-text"><i class="fa fa-calendar"></i></span>
+											</div>
+											<input type="text" class="form-control" id="BirthDate" name="BirthDate" required />
+											<div class="invalid-feedback"></div>
+										</div>
+									</div>
+									<div class="form-group">
+										<label>جنسیت</label>
+										<div class="form-check">
+											<input class="form-check-input" type="radio" name="Gender" id="genderMale" value="1" checked>
+											<label class="form-check-label" for="genderMale">
+												آقا
+											</label>
+										</div>
+										<div class="form-check">
+											<input class="form-check-input" type="radio" name="Gender" id="genderFemale" value="0">
+											<label class="form-check-label" for="genderFemale">
+												خانم
+											</label>
+										</div>
+									</div>
+								</div>
+
+								<div class="tab-pane fade" id="tab-extra">
+									<div class="form-group">
+										<label>محل تولد</label>
+										<input class="form-control" id="BirthPlace" />
+									</div>
+									<div class="form-group">
+										<label>شماره تلفن</label>
+										<input class="form-control" id="PhoneNo" name="PhoneNo" />
+										<div class="invalid-feedback"></div>
+									</div>
+									<div class="form-group">
+										<label>پست الکترونیکی</label>
+										<input class="form-control" id="Email" name="Email" />
+										<div class="invalid-feedback"></div>
+									</div>
+								</div>
+
+
+								<div class="tab-pane fade" id="tab-attendance">
+									<div class="form-group">
+										<label>شماره کارت</label>
+										<input class="form-control" id="CardNo" name="CardNo" required />
+										<div class="invalid-feedback"></div>
+									</div>
+									<div class="form-group">
+										<label>شماره پرسنلی</label>
+										<input class="form-control" id="PersonnelCode" name="PersonnelCode" required />
+										<div class="invalid-feedback"></div>
+									</div>
+									<div class="form-group">
+										<label>وضعیت پرسنل</label>
+										<div class="form-check">
+											<input class="form-check-input" type="radio" name="IsActive" id="isActiveTrue" value="1" checked>
+											<label class="form-check-label" for="isActiveTrue">
+												فعال
+											</label>
+										</div>
+										<div class="form-check">
+											<input class="form-check-input" type="radio" name="IsActive" id="isActivefalse" value="0">
+											<label class="form-check-label" for="isActivefalse">
+												غیرفعال
+											</label>
+										</div>
+									</div>
+								</div>
+								<div class="tab-pane fade" id="tab-employment">
+									<div class="form-group">
+										<label for="OrganizationId">سازمان</label>
+										<select id="OrganizationId" name="OrganizationId" class="form-control" required>
+											<option value="">-- انتخاب کنید --</option>
+										</select>
+										<div class="invalid-feedback"></div>
+									</div>
+									<div class="form-group">
+										<label>تاریخ استخدام</label>
+										<div class="input-group">
+											<div class="input-group-append">
+												<span class="input-group-text"><i class="fa fa-calendar"></i></span>
+											</div>
+											<input type="text" class="form-control" id="EmploymentDate" name="EmploymentDate" />
+											<div class="invalid-feedback"></div>
+										</div>
+									</div>
+									<div class="form-group">
+										<label>تاریخ پایان همکاری</label>
+										<div class="input-group">
+											<div class="input-group-append">
+												<span class="input-group-text"><i class="fa fa-calendar"></i></span>
+											</div>
+											<input type="text" class="form-control" id="ReleaseDate" name="ReleaseDate" />
+											<div class="invalid-feedback"></div>
+										</div>
+									</div>
+									<div class="form-group">
+										<label>نوع پرسنل</label>
+										<input class="form-control" id="PersonType" name="PersonType" />
+										<div class="invalid-feedback"></div>
+									</div>
+								</div>
+
+								<div class="tab-pane fade" id="tab-restaurant">
+									<div class="form-group">
+										<label>پرسنل نیاز به رزرو دارد؟</label>
+										<div class="form-check">
+											<input class="form-check-input" type="radio" name="ReservationNeed" id="reservationNeedYes" value="1" checked>
+											<label class="form-check-label" for="reservationNeedYes">
+												بله
+											</label>
+										</div>
+										<div class="form-check">
+											<input class="form-check-input" type="radio" name="ReservationNeed" id="reservationNeedNo" value="0">
+											<label class="form-check-label" for="reservationNeedNo">
+												خیر
+											</label>
+										</div>
+									</div>
+									<div class="form-group">
+										<label>تعداد غذای مجاز روزانه</label>
+										<input type="number" class="form-control" id="MaxGetFood" name="MaxGetFood" required />
+										<div class="invalid-feedback"></div>
+									</div>
+								</div>
+							</div>
+						</form>
+					</div>
+				</div>
+			</div>
+
+			<div class="modal-footer">
+				<button type="submit" form="formPerson" class="btn btn-success">ذخیره</button>
+				<button type="button" class="btn btn-secondary" data-dismiss="modal">بستن</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="modal fade" id="modalDelete" tabindex="-1">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header bg-danger text-white">
+				<h5 class="modal-title">حذف پرسنل</h5>
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+			</div>
+			<div class="modal-body">
+				آیا از حذف مطمئن هستید؟
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-danger" id="confirmDelete">حذف</button>
+				<button type="button" class="btn btn-secondary" data-dismiss="modal">بستن</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+@section Scripts {
+	<script src="~/js/pages/Personnel/Personnel.js"></script>
+}
+@section Styles {
+	<link rel="stylesheet" href="~/css/Pages/Personnel/Style.css" />
+}

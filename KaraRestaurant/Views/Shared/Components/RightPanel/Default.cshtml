@@ -1,0 +1,12 @@
+﻿@using Application.Security.Dtos;
+
+@model List<FunctionAccessDto>
+
+<nav class="mt-2">
+	<ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
+		@foreach (var item in Model)
+		{
+			@Html.Partial("_MenuItem", item)
+		}
+	</ul>
+</nav>

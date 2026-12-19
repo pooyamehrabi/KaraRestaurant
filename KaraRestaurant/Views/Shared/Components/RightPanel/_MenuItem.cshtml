@@ -1,0 +1,25 @@
+﻿@using Application.Security.Dtos;
+
+@model FunctionAccessDto
+
+<li class="nav-item @(Model.Children.Any() ? "has-treeview" : "")">
+	<a href="@Model.Href" class="nav-link">
+		<i class="@Model.Icon"></i>
+		<p>
+			@Model.FunctionTitle
+			@if (Model.Children.Any())
+			{
+				<i class="right fas fa-angle-left"></i>
+			}
+		</p>
+	</a>
+	@if (Model.Children.Any())
+	{
+		<ul class="nav nav-treeview">
+			@foreach (var child in Model.Children)
+			{
+				@Html.Partial("_MenuItem", child)
+			}
+		</ul>
+	}
+</li>
