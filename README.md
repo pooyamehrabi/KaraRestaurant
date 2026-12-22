@@ -1,41 +1,42 @@
 # KaraRestaurant
 
-**A Multi-Layered Restaurant Management System Built with ASP.NET Core**
+A multi-layered restaurant management application built with **C# and ASP.NET Core (.NET 8)**.
 
-KaraRestaurant is a web-based application designed with a layered architecture to support restaurant management operations, business workflows, and extensible application services.
+This repository is presented as a software engineering portfolio sample. It demonstrates practical work on a modular business application, including application layering, data access, authentication, authorization, validation, and REST API development.
 
 ## Technology Stack
 
-- C#
-- ASP.NET Core (.NET 8)
+- C# / .NET 8 / ASP.NET Core
 - Entity Framework Core
-- SQL Server
-- ASP.NET Core Identity
-- JWT Authentication
+- Microsoft SQL Server
+- Cookie and JWT authentication
 - AutoMapper
 - FluentValidation
 - JavaScript
 - AdminLTE
 
-## Project Architecture
+## Solution Structure
 
-The solution is organized into separate layers to improve maintainability, scalability, and separation of concerns.
+| Project | Responsibility |
+|---|---|
+| `KaraRestaurant` | ASP.NET Core web application, UI, controllers, middleware, and authentication setup |
+| `Application` | Application services, DTOs, validation, and use-case logic |
+| `Domain` | Domain entities and core business concepts |
+| `Restaurant.Infrastructure` | Entity Framework Core persistence, repositories, and database migrations |
+| `Restaurant.Framework` | Shared framework components and common utilities |
 
-- **KaraRestaurant** – Web application and presentation layer.
-- **Application** – Application services, business workflows, and use cases.
-- **Domain** – Core domain entities and business rules.
-- **Restaurant.Infrastructure** – Database access and infrastructure implementations.
-- **Restaurant.Framework** – Shared framework components and common utilities.
+## Implemented Technical Areas
 
-## Key Technical Areas
-
-- Layered application architecture
-- Database integration with SQL Server
-- Authentication and authorization
-- RESTful application endpoints
-- Data validation
-- Object mapping
-- Separation of business logic and infrastructure concerns
+- Layered architecture with separation of application, domain, and infrastructure concerns
+- SQL Server integration using Entity Framework Core
+- Repository and application-service patterns
+- Cookie and JWT-based authentication
+- User, role, and function-based access management
+- REST API endpoints and MVC/Razor Pages integration
+- Request validation with FluentValidation
+- Object mapping with AutoMapper
+- Custom Persian date model binding and JSON conversion
+- Database schema evolution with EF Core migrations
 
 ## Getting Started
 
@@ -43,9 +44,9 @@ The solution is organized into separate layers to improve maintainability, scala
 
 - .NET 8 SDK
 - Microsoft SQL Server
-- Visual Studio 2022 or a compatible IDE
+- Visual Studio 2022 or another .NET-compatible IDE
 
-### Installation
+### Configuration
 
 1. Clone the repository:
 
@@ -53,34 +54,21 @@ The solution is organized into separate layers to improve maintainability, scala
    git clone https://github.com/pooyamehrabi/KaraRestaurant.git
    ```
 
-2. Open `KaraRestaurant.sln` in Visual Studio.
+2. Open `KaraRestaurant.sln`.
+3. Create `KaraRestaurant/appsettings.json` using `KaraRestaurant/appsettings.Example.json` as a template.
+4. Set your own database connection string and JWT settings. Do not commit real credentials or secrets.
+5. Restore NuGet packages, apply the required EF Core migrations to your database, and run the web project.
 
-3. Configure your database connection string.
+The database connection string can also be supplied through the `KaraRestaurantConnectionString` environment variable.
 
-4. Configure the required authentication settings.
+## Portfolio Notes
 
-5. Restore NuGet packages and build the solution.
-
-6. Run the application.
-
-### Configuration
-
-Create your local configuration file based on:
-
-`KaraRestaurant/appsettings.Example.json`
-
-Set your own database connection string and authentication secrets. Never commit passwords, API keys, or private credentials to source control.
-
-## Project Status
-
-This project is under active development.
+This is a code sample intended to demonstrate software development experience and technical implementation. It is not presented as a ready-to-deploy production service. Some environment-specific configuration and setup are required before running it.
 
 ## Author
 
-**Pooya Mehrabi**
-
+**Pooya Mehrabi**  
 Senior .NET Developer & IT Specialist
 
-- GitHub: https://github.com/pooyamehrabi
-- LinkedIn: https://www.linkedin.com/in/pooya-mehrabi
-
+- GitHub: [pooyamehrabi](https://github.com/pooyamehrabi)
+- LinkedIn: [Pooya Mehrabi](https://www.linkedin.com/in/pooya-mehrabi)
