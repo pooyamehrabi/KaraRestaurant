@@ -1,4 +1,4 @@
-﻿using Application.Common.Services;
+using Application.Common.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
 using System;
@@ -15,10 +15,16 @@ namespace Restaurant.Infrastructure.Persistence
         {
             var optionsBuilder = new DbContextOptionsBuilder<ApplicationDbContext>();
 
-            optionsBuilder.UseSqlServer(
-                //"Data Source=10.1.1.151\\sql2019;User ID=sa;password=Aa123456;Connect Timeout=30;Initial Catalog=KaraRestaurant;Encrypt=False;TrustServerCertificate=False;ApplicationIntent=ReadWrite;MultiSubnetFailover=False"
-                "Data Source=.;User ID=sa;password=Aa123456;Connect Timeout=30;Initial Catalog=KaraRestaurant;Encrypt=False;TrustServerCertificate=False;ApplicationIntent=ReadWrite;MultiSubnetFailover=False");
+            var connectionString =
+    Environment.GetEnvironmentVariable("KaraRestaurantConnectionString");
 
+if (string.IsNullOrWhiteSpace(connectionString))
+{
+    throw new InvalidOperationException(
+        "KaraRestaurantConnectionString environment variable is not configured.");
+}
+
+optionsBuilder.UseSqlServer(connectionString);
             var fakeUserService = new FakeCurrentUserService();
 
             return new ApplicationDbContext(optionsBuilder.Options, fakeUserService);
