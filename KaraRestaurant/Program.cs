@@ -1,4 +1,4 @@
-﻿using Application.Common.Services;
+using Application.Common.Services;
 using Application.Inventory.MappingProfiles;
 using Application.Inventory.Validators;
 using Application.Menu.MappingProfiles;
@@ -91,9 +91,18 @@ namespace KaraRestaurant
 			builder.Services.AddSwaggerGen();
 
 			// Entity Framework DbContext
-			var connStr = builder.Configuration.GetConnectionString("KaraRestaurantConnectionString");
-			builder.Services.AddDbContext<ApplicationDbContext>(opts =>
-				opts.UseSqlServer(connStr), ServiceLifetime.Scoped);
+			var connStr =
+    Environment.GetEnvironmentVariable("KaraRestaurantConnectionString")
+    ?? builder.Configuration.GetConnectionString("KaraRestaurantConnectionString");
+
+if (string.IsNullOrWhiteSpace(connStr))
+{
+    throw new InvalidOperationException(
+        "KaraRestaurantConnectionString is not configured.");
+}
+
+builder.Services.AddDbContext<ApplicationDbContext>(opts =>
+    opts.UseSqlServer(connStr), ServiceLifetime.Scoped);
 
 			// application services & repositories
 			builder.Services.AddInfrastructure();
